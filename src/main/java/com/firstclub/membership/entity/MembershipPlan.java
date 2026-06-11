@@ -1,0 +1,28 @@
+package com.firstclub.membership.entity;
+
+import com.firstclub.membership.enums.PlanType;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "membership_plans")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class MembershipPlan {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Enumerated(EnumType.STRING)
+    private PlanType planType;
+
+    private Integer durationDays;
+
+    private BigDecimal price;
+}
